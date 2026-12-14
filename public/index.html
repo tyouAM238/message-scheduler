@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Messenger"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/messenger-icon-192.png">
+  <meta name="theme-color" content="#0866ff">
+  <title>Messenger</title>
+  <link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><img class="logo" src="/messenger-icon-192.png" alt=""><div><h1>Message Notify</h1><p>Lập lịch thông báo kiểu Messenger</p></div></div>
+<div class="status" id="pushStatus">Đang kiểm tra thông báo…</div></header>
+<main>
+<section class="panel form-panel">
+  <h2>Tạo thông báo</h2>
+  <p class="hint">Thông báo mô phỏng trên thiết bị, không gửi tin nhắn Messenger thật.</p>
+  <form id="scheduleForm">
+    <label>Tên người gửi (hiện làm tiêu đề thông báo)<input id="sender" required maxlength="80" placeholder="Ví dụ: Minh Anh"></label>
+    <label>Avatar (emoji hoặc ký tự)<input id="avatar" maxlength="8" value="💬"></label>
+    <label>Nội dung thông báo<textarea id="message" required maxlength="500" rows="3" placeholder="Nhập nội dung tin nhắn…"></textarea></label>
+    <label>Thời gian xuất hiện<input id="when" type="datetime-local" required></label>
+    <button class="primary" type="submit">＋ Thêm lịch thông báo</button>
+  </form>
+  <div class="actions"><button id="enablePush" class="secondary">Bật thông báo trên thiết bị</button><button id="testPush" class="secondary">Gửi thông báo thử</button></div>
+  <p class="hint small">Trên iPhone: mở trang bằng Safari, thêm vào Màn hình chính, mở ứng dụng PWA rồi cho phép thông báo.</p>
+</section>
+<section class="panel">
+  <div class="list-head"><h2>Lịch thông báo</h2><button id="refresh" class="secondary">Làm mới</button></div>
+  <div id="schedules" class="schedule-list"><p class="hint">Đang tải lịch…</p></div>
+</section>
+<section class="preview-wrap"><h3>Xem trước thông báo</h3><div class="phone-notification"><img class="notif-icon" src="/apple-touch-icon.png" alt=""><div class="notif-body"><div class="notif-row"><strong id="previewSender">Tên người gửi</strong><span class="now">bây giờ</span></div><p id="previewMessage">Nội dung thông báo sẽ hiện ở đây.</p></div></div></section>
+</main>
+<script src="/app.js"></script>
+</body></html>
