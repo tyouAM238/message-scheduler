@@ -1,0 +1,8 @@
+{
+  "name": "message-notify",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lập lịch thông báo kiểu Messenger — Cloudflare Workers + D1 + Cron + Web Push",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.50.0" }
+}
